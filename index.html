@@ -1,0 +1,87 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Personal Profile</title>
+  <style>
+    :root { color-scheme:light; --bg:#f5f3ed; --surface:#f9f8f4; --text:#1c1b18; --muted:#706e67; --accent:#9b412e; --chip:transparent; --border:#a8a59a; --glow-a:#e7ddd080; --glow-b:#dae5dc66; --glow-c:#ead5c866; }
+    [data-theme="dark"] { color-scheme:dark; --bg:#191916; --surface:#201f1b; --text:#f0ede4; --muted:#b1ad9f; --accent:#e6a18c; --chip:transparent; --border:#77746a; --glow-a:#583a3066; --glow-b:#29403955; --glow-c:#59403955; }
+    * { box-sizing:border-box; }
+    html { min-height:100%; background:var(--bg); }
+    body { isolation:isolate; position:relative; min-height:100svh; display:grid; place-items:center; margin:0; padding:clamp(18px,5vw,64px); overflow-x:hidden; color:var(--text); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--bg),#e9e4d9 35%),var(--bg)); transition:background 700ms ease,color 350ms ease; }
+    body::before, body::after { content:""; position:fixed; z-index:-1; width:min(68vw,720px); aspect-ratio:1; border-radius:50%; filter:blur(75px); pointer-events:none; transition:background 700ms ease,transform 1.2s ease; }
+    body::before { top:-26%; left:-20%; background:radial-gradient(circle,var(--glow-a),transparent 68%); }
+    body::after { right:-22%; bottom:-38%; background:radial-gradient(circle,var(--glow-b),transparent 68%); transform:scale(1.1); }
+    [data-theme="dark"] body::before { transform:translate(10%,8%) scale(.94); }
+    [data-theme="dark"] body::after { transform:translate(-8%,-7%) scale(1.18); }
+    .card { width:min(100%,480px); position:relative; overflow:hidden; padding:clamp(28px,6vw,46px); border:1px solid var(--text); background:var(--surface); transition:background 350ms,border-color 350ms; }
+    .card::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:var(--accent); }
+    .toggle { position:absolute; z-index:1; top:22px; right:22px; display:flex; align-items:center; gap:8px; min-height:40px; padding:7px 10px; border:1px solid var(--text); color:var(--text); background:var(--surface); font:12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace; cursor:pointer; }
+    .toggle:focus-visible,.social-link:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .identity { display:flex; align-items:center; gap:17px; margin:5px 0 29px; }
+    .avatar { flex:0 0 76px; width:76px; height:76px; display:grid; place-items:center; border:1px solid var(--text); border-radius:50%; background:transparent; color:var(--text); font:24px/1 Georgia,"Times New Roman",serif; letter-spacing:-1px; }
+    .availability { display:inline-flex; align-items:center; gap:9px; padding:7px 9px; border:1px solid var(--text); color:var(--text); font:11px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.02em; white-space:nowrap; }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:#32845f; box-shadow:0 0 0 0 #32845f66; animation:pulse 2s ease-out infinite; }
+    @keyframes pulse { 65% { box-shadow:0 0 0 6px #32845f00; } 100% { box-shadow:0 0 0 0 #32845f00; } }
+    .eyebrow { margin:0 0 10px; color:var(--accent); font:11px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font:clamp(42px,10vw,58px)/.98 Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.055em; overflow-wrap:anywhere; }
+    .role { margin:13px 0 0; color:var(--muted); font-size:16px; }
+    .divider { height:1px; margin:29px 0 23px; background:var(--text); }
+    h2 { margin:0 0 14px; font:11px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.12em; text-transform:uppercase; }
+    .skills { display:flex; flex-wrap:wrap; gap:8px; }
+    .skill { padding:7px 9px; border:1px solid var(--text); background:var(--chip); color:var(--text); font:11px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .note { margin:23px 0 0; color:var(--muted); font-size:14px; }
+    .socials { display:flex; align-items:center; gap:0; margin-top:23px; border-top:1px solid var(--text); border-bottom:1px solid var(--text); }
+    .social-link { width:45px; height:42px; display:grid; place-items:center; border-right:1px solid var(--border); color:var(--text); transition:color 160ms ease,background 160ms ease; }
+    .social-link:first-child { border-left:1px solid var(--border); }
+    .social-link:hover { color:var(--accent); background:color-mix(in srgb,var(--accent) 8%,transparent); }
+    .social-link svg { width:17px; height:17px; fill:currentColor; }
+    @media (max-width:520px) { body { padding:16px; } .card { padding:32px 24px; } .toggle { top:16px; right:15px; } .identity { gap:12px; } .avatar { flex-basis:66px; width:66px; height:66px; font-size:21px; } }
+    @media (max-width:360px) { .toggle { position:relative; inset:auto; width:max-content; margin:0 0 19px auto; } .identity { align-items:flex-start; flex-direction:column; } }
+    @media (min-width:900px) { .card { width:min(100%,510px); padding:50px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="profile-name">
+    <button class="toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button>
+    <div class="identity">
+      <div class="avatar" aria-hidden="true">AA</div>
+      <span class="availability"><span class="status-dot" aria-hidden="true"></span>Available for work</span>
+    </div>
+    <p class="eyebrow">Personal profile&nbsp; / &nbsp;01</p>
+    <h1 id="profile-name">Ammar<br>Ali</h1>
+    <p class="role">FullStack Developer</p>
+    <div class="divider"></div>
+    <h2>Technical skills</h2>
+    <div class="skills" aria-label="Technical skills"><span class="skill">React</span><span class="skill">Node</span><span class="skill">Next</span></div>
+    <p class="note">Building thoughtful, accessible experiences for the web.</p>
+    <nav class="socials" aria-label="Contact and social links">
+      <a class="social-link" href="mailto:jordan@example.com" aria-label="Email Jordan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 8L4 7v10h16V7l-8 6Zm0-2 7-4H5l7 4Z"/></svg></a>
+      <a class="social-link" href="https://www.linkedin.com/" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.3 9h3.8v12H3.3V9Zm6.2 0h3.6v1.6h.1c.5-.9 1.7-2 3.6-2 3.8 0 4.5 2.5 4.5 5.7V21h-3.8v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.5V9Z"/></svg></a>
+      <a class="social-link" href="https://github.com/" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.8 2.3 3.7 1.7.1-.8.4-1.3.7-1.6-2.5-.3-5.1-1.3-5.1-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.2-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v2.9c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+    </nav>
+  </main>
+  <script>
+    const button = document.querySelector('#theme-toggle');
+    const label = document.querySelector('#theme-label');
+    const icon = document.querySelector('#theme-icon');
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === 'dark';
+      button.setAttribute('aria-pressed', String(dark));
+      button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+      label.textContent = `${dark ? 'Light' : 'Dark'} mode`;
+      icon.textContent = dark ? '☀' : '☾';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#191916' : '#f5f3ed';
+      try { localStorage.setItem('profile-theme', theme); } catch (_) {}
+    }
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch (_) {}
+    setTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    button.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+  </script>
+</body>
+</html>
